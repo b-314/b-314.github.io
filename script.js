@@ -110,18 +110,24 @@ function setupAllCardsOverflow() {
             }
         };
 
-        const observer = new ResizeObserver(checkOverflow);
-        observer.observe(container);
+        const resizeObserver = new ResizeObserver(checkOverflow);
+        resizeObserver.observe(container);
         checkOverflow();
     });
 }
 
 window.addEventListener('load', setupAllCardsOverflow);
-/* ---------------- TAG COLORS ---------------- */
 
-document.querySelectorAll('.tag').forEach(tag => {
-    const randomHue = Math.floor(Math.random() * (330 - 200 + 1)) + 200;
-    tag.style.setProperty('--tag-hue', randomHue);
+/* ---------------- TAG COLORS ---------------- */
+const paletteVars = [
+    'var(--color-purple)',
+    'var(--color-blue)',
+    'var(--color-yellow)',
+    'var(--color-orange)'
+];
+
+document.querySelectorAll('.tag').forEach((tag, index) => {
+    tag.style.setProperty('--tag-bg', paletteVars[index % paletteVars.length]);
 });
 
 /* ---------------- ART MODAL ---------------- */

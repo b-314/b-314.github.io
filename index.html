@@ -2,12 +2,14 @@
 <html lang="en">
 
 <head>
-  <title>Bela - Computer Science Portfolio</title>
-  <meta name="description" content="Projects in Software Development and Data Science.">
+  <title>Bela Gupta | Portfolio</title>
+  <meta name="description" content="Software Engineering Portfolio">
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link href="https://fonts.googleapis.com/css?family=Ovo|Mulish" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;800;900&family=Krub:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" type="text/css" href="style.css">
   <link rel="stylesheet" href="butterflies.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
@@ -20,14 +22,14 @@
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://b-314.github.io/">
-  <meta property="og:title" content="Bela - Computer Science Portfolio">
-  <meta property="og:description" content="Projects in Software Development and Data Science.">
+  <meta property="og:title" content="Bela Gupta | Portfolio">
+  <meta property="og:description" content="Software Engineering Portfolio">
   <meta property="og:image" content="https://b-314.github.io/images/preview.jpg">
 
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://b-314.github.io/">
-  <meta property="twitter:title" content="Bela - Computer Science Portfolio">
-  <meta property="twitter:description" content="Projects in Software Development and Data Science.">
+  <meta property="twitter:title" content="Bela Gupta | Portfolio">
+  <meta property="twitter:description" content="Software Engineering Portfolio">
   <meta property="twitter:image" content="https://b-314.github.io/images/preview.jpg">
 </head>
 
@@ -51,7 +53,7 @@
       <li><a href="#projects">Software</a></li>
       <li><a href="#art">Art Gallery</a></li>
     </ul>
-  
+
     <div class="social-links">
       <a href="https://linkedin.com/in/bela314" target="_blank">
         LinkedIn →
@@ -60,7 +62,7 @@
         GitHub →
       </a>
     </div>
-  
+
     <label class="theme-switch-wrapper">
       <span class="theme-label">Light Mode</span>
       <input type="checkbox" id="theme-toggle" aria-label="Toggle theme">
@@ -71,18 +73,19 @@
   <main>
     <section id="landing" class="landing-section">
       <div class="landing">
-        <div class="hero">
-          <h1>Hi, I'm Bela.</h1>
-          <h2>Computer Science student.</h2>
-          <h2>Aspiring software engineer.</h2>
-          <h2>Artist and designer.</h2>
+        <div id="butterfly-box" class="butterfly-box"></div>
 
-          <div class="current">
-            <span class="gray">Currently</span>
-            <span>Software Engineer Intern @ Veradigm</span>
+        <div class="hero" id="hero-center">
+          <h1 class="hero-title">
+            <span>Bela</span>
+            <span>Gupta</span>
+          </h1>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#art" class="btn btn-secondary">Art Gallery</a>
           </div>
         </div>
-        <div id="butterfly-box" class="butterfly-box"></div>
       </div>
     </section>
 
@@ -129,21 +132,21 @@
         </div>
 
         <!-- Right Side -->
-        <aside class="about-text">
-          <h2 class="reveal-heading">
+        <aside class="about-text sticky-sidebar">
+          <h2 class="section-heading reveal-heading">
             <span>About</span>
             <span>Me</span>
           </h2>
           <p class="reveal">
-            I'm Bela (Bey-la), a Computer Science student from Raleigh, North Carolina. Outside of tech, I'm sketching, inking, painting, crocheting, or doing whichever craft I learn next. I'm also often experimenting in the kitchen and finding new recipes along the way.   
+            I'm Bela (Bey-la), a Computer Science student from Raleigh, North Carolina. Outside of tech, I'm sketching, inking, painting, crocheting, or doing whichever craft I learn next. I'm also often experimenting in the kitchen to develop new recipes.
           </p>
         </aside>
       </div>
     </section>
 
     <section id="experience" class="experience-section">
-      <aside class="experience-text">
-        <h2 class="reveal-heading">
+      <aside class="experience-text sticky-sidebar">
+        <h2 class="section-heading reveal-heading">
           <span>Experience</span>
         </h2>
         <p class="reveal">
@@ -151,7 +154,7 @@
         </p>
       </aside>
       <div class="experience-list">
-        <article class="experience-item">
+        <article class="experience-item card">
           <div class="experience-top">
             <h3 class="company reveal-words">
               <span>Veradigm</span>
@@ -167,10 +170,10 @@
           </h4>
           <ul>
             <li>Supported EHR databases migrating from Azure to AWS Snowflake by rewriting SQL queries, altering stored procedures in SSMS, and testing APIs with Postman.</li>
-            <li>Resolved security vulnerabilities across four repositories by replacing the object-to-object mapping library used and updating 20+ mapping classes. Also fixed the CI/CD pipelines for two of those repositories.</li>
+            <li>Resolved security vulnerabilities in four repositories by replacing the object-to-object mapping library used and updating 20+ mapping classes. Fixed broken CI/CD pipelines to deploy two of those repositories.</li>
           </ul>
         </article>
-        <article class="experience-item">
+        <article class="experience-item card">
           <div class="experience-top">
             <h3 class="company reveal-words">
               <span>NC</span>
@@ -191,7 +194,7 @@
             <li>Assisted with Makerspace tools, including PrusaSlicer + 3D printers, Cricut cutting machines, sewing machines, and crafting equipment.</li>
           </ul>
         </article>
-        <article class="experience-item">
+        <article class="experience-item card">
           <div class="experience-top">
             <h3 class="company reveal-words">
               <span>STEM</span>
@@ -217,12 +220,12 @@
     </section>
 
     <section id="projects" class="projects-section">
-      <h2 class="projects-heading reveal-heading">
+      <h2 class="projects-heading section-heading reveal-heading">
         <span>Software</span>
       </h2>
       <div class="projects-grid">
         <!-- 2 × 2 -->
-        <article class="project large reveal">
+        <article class="project card large reveal">
           <a href="https://github.com/b-314/menu-vision" class="github-link" target="_blank">
             <i class="devicon-github-original"></i>
           </a>
@@ -244,7 +247,7 @@
           </div>
         </article>
         <!-- 2 × 1 -->
-        <article class="project tall reveal">
+        <article class="project card tall reveal">
           <a href="https://github.com/RealBob64/Virtual-Mouse" class="github-link" target="_blank">
             <i class="devicon-github-original"></i>
           </a>
@@ -264,14 +267,15 @@
           </div>
         </article>
         <!-- 1 × 1 -->
-        <article class="project reveal">
+        <article class="project card reveal">
           <a href="https://github.com/b-314/b-314.github.io" class="github-link" target="_blank">
             <i class="devicon-github-original"></i>
           </a>
           <div class="project-content">
             <h3>Portfolio</h3>
             <ul class="project-description">
-              <li>This is the second, and significantly improved, version of my portfolio.</li>
+              <li>This is the second version of my portfolio.</li>
+              <li>The butterflies were designed over many iterations.</li>
             </ul>
             <div class="project-tags">
               <span class="tag">HTML</span>
@@ -280,7 +284,7 @@
             </div>
           </div>
         </article>
-        <article class="project reveal">
+        <article class="project card reveal">
           <div class="project-content">
             <h3>Trading App</h3>
             <ul class="project-description">
@@ -293,7 +297,7 @@
           </div>
         </article>
         <!-- 1 × 2 -->
-        <article class="project wide reveal">
+        <article class="project card wide reveal">
           <a href="https://github.com/b-314/flight_delays" class="github-link" target="_blank">
             <i class="devicon-github-original"></i>
           </a>
@@ -313,7 +317,7 @@
             </div>
           </div>
         </article>
-        <article class="project reveal">
+        <article class="project card reveal">
           <a href="https://github.com/b-314/playlist-organizer" class="github-link">
             <i class="devicon-github-original"></i>
           </a>
@@ -333,7 +337,7 @@
     </section>
 
     <section id="art" class="art-section">
-      <h2 class="art-heading reveal-heading">
+      <h2 class="art-heading section-heading reveal-heading">
         <span>Art</span>
         <span>Gallery</span>
       </h2>
@@ -341,7 +345,7 @@
         <img src="images/art/rose.jpg" alt="" class="reveal" data-title="Rose"
           data-description="Took half a year smh" data-reference="">
         <img src="images/art/tulips.jpg" alt="" class="reveal" data-title="Tulips"
-          data-description="Started in paint, looked kind of terrible, redone with pencils." data-reference=""
+          data-description="Started in paint, looked kind of terrible, redone with pencils."
           data-reference="<a href='https://www.pinterest.com/pin/1028931846159926136/' target='_blank'>Reference Image</a>">
         <img src="images/art/honk.jpg" alt="" class="reveal" data-title="Honk"
           data-description="Made in 2 hours." data-reference="">

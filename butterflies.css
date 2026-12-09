@@ -1,12 +1,15 @@
-/* ---------------- BUTTERFLY WING STRUCTURE ---------------- */
+/* ---------------- BUTTERFLY WING & BODY STRUCTURE ---------------- */
 .butterfly-container {
    position: absolute;
    left: 0;
    top: 0;
-   width: 40px;
-   height: 40px;
+   width: 60px;
+   height: 60px;
+   margin-left: -30px;
+   margin-top: -30px;
    transform-style: preserve-3d;
-   pointer-events: none;
+   pointer-events: auto;
+   cursor: pointer;
    will-change: transform;
 }
 
@@ -17,88 +20,107 @@
    transform-style: preserve-3d;
 }
 
-.body-center {
-   position: absolute;
-   top: 12px;
-   left: 18px;
-   width: 4px;
-   height: 25px;
-   background: #333;
-   border-radius: 2px;
-   z-index: 10;
-}
-
-/* Wing Base styles */
+/* Wing Base Styles (60px total width: 30px left + 30px right, centered at x = 30px) */
 .wing-group {
    position: absolute;
-   top: 2px;
-   width: 36px;
-   height: 38px;
+   top: 0;
+   width: 30px;
+   height: 60px;
 }
 
 .wing-piece {
    position: absolute;
-   background: var(--text-color); 
-   opacity: 0.85;
-   box-shadow: 0 0 12px rgba(255, 236, 246, 0.6);
+   background: var(--wing-color, var(--color-purple));
+   opacity: 1;
+   transition: filter 0.25s ease;
 }
 
-/* --- LEFT WING GROUP --- */
+.butterfly-container:hover .wing-piece,
+.butterfly-container.is-active .wing-piece {
+   filter: brightness(1.14);
+}
+
+/* --- PERFECTLY SYMMETRICAL LEFT & RIGHT WING GROUPS --- */
 .wing-left {
-   left: -12px;
-   transform-origin: right center;
-   animation: flap-left 0.30s infinite ease-in-out alternate;
-}
-
-/* Left Forewing: Wide, sweeping rounded triangle with a deeper bottom curve */
-.wing-left .forewing {
-   top: -4px;
    left: 0;
-   width: 32px;
-   height: 28px;
-   clip-path: path('M 32 24 C 22 10, 14 2, 2 0 C 10 26, 20 28, 32 24 Z');
+   transform-origin: 30px 30px;
+   animation: flap-left var(--flap-speed, 0.90s) infinite ease-in-out alternate;
 }
 
-/* Left Hindwing: Broader, full teardrop shape curving back up to the body */
-.wing-left .hindwing {
-   top: 18px;
-   left: 4px;
-   width: 26px;
-   height: 20px;
-   clip-path: path("M 28 2 C 18 0, 2 8, 0 12 C 6 20, 16 18, 28 10 Z");
-}
-
-/* --- RIGHT WING GROUP (Mirrored & Connected) --- */
 .wing-right {
-   left: 20px;
-   transform-origin: left center;
-   animation: flap-right 0.30s infinite ease-in-out alternate;
+   left: 30px;
+   transform-origin: 0px 30px;
+   animation: flap-right var(--flap-speed, 0.90s) infinite ease-in-out alternate;
 }
 
-/* Right Forewing: Horizontally mirrored wide triangle with a deeper bottom curve */
-.wing-right .forewing {
-   top: -4px;
+/* =========================================================
+   CLASSIC BUTTERFLY (Exact mirror coordinates across x = 30px)
+   ========================================================= */
+.wing-left .forewing {
+   top: 4px;
    left: 0;
-   width: 32px;
-   height: 28px;
-   clip-path: path('M 0 24 C 10 10, 18 2, 30 0 C 22 26, 12 28, 0 24 Z');
+   width: 30px;
+   height: 29px;
+   clip-path: path('M 30 22 C 25 8, 13 0, 3 2 C 0 8, 3 24, 15 27 C 22 29, 27 27, 30 25 Z');
 }
 
-/* Right Hindwing: Horizontally mirrored broad teardrop */
+.wing-left .hindwing {
+   top: 25px;
+   left: 0;
+   width: 30px;
+   height: 25px;
+   clip-path: path('M 30 2 C 21 0, 8 4, 6 11 C 4 19, 13 25, 22 24 C 27 23, 30 16, 30 8 Z');
+}
+
+.wing-right .forewing {
+   top: 4px;
+   left: 0;
+   width: 30px;
+   height: 29px;
+   clip-path: path('M 0 22 C 5 8, 17 0, 27 2 C 30 8, 27 24, 15 27 C 8 29, 3 27, 0 25 Z');
+}
+
 .wing-right .hindwing {
-   top: 18px;
-   left: 0px;
-   width: 26px;
-   height: 20px;
-   clip-path: path("M 0 2 C 10 0, 26 8, 28 12 C 22 20, 12 18, 0 10 Z");
+   top: 25px;
+   left: 0;
+   width: 30px;
+   height: 25px;
+   clip-path: path('M 0 2 C 9 0, 22 4, 24 11 C 26 19, 17 25, 8 24 C 3 23, 0 16, 0 8 Z');
 }
 
+/* Realistic Tapered Body:
+   translateZ(12px) keeps the body strictly in front of the 3D-rotating wings */
+.body-center {
+   position: absolute;
+   top: 15px;
+   left: 27.5px;
+   width: 5px;
+   height: 31px;
+   background: #14141c;
+   clip-path: path('M 2.5 0 C 4.5 2, 5 6, 4.4 11 C 3.8 14, 4.7 21, 2.5 31 C 0.3 21, 1.2 14, 0.6 11 C 0 6, 0.5 2, 2.5 0 Z');
+   transform: translateZ(12px);
+   z-index: 10;
+}
+
+/* Distinct Rounded Head with space above thorax */
+.body-center::before {
+   content: "";
+   position: absolute;
+   top: -5px;
+   left: 0.75px;
+   width: 3.5px;
+   height: 3.5px;
+   border-radius: 50%;
+   background: #14141c;
+}
+
+/* Symmetric Mirrored Flap Keyframes */
 @keyframes flap-left {
-   0% { transform: rotateY(-70deg); }
-   100% { transform: rotateY(20deg); }
+   0%   { transform: rotateY(-68deg); }
+   100% { transform: rotateY(22deg); }
 }
 
 @keyframes flap-right {
-   0% { transform: rotateY(70deg); }
-   100% { transform: rotateY(-20deg); }
+   0%   { transform: rotateY(68deg); }
+   100% { transform: rotateY(-22deg); }
 }
